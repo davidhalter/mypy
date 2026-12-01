@@ -297,8 +297,10 @@ class C(B): pass
 import typing
 def f() -> None: pass
 
-(None, f()) # E: "f" does not return a value (it only ever returns None)
-(f(), None) # E: "f" does not return a value (it only ever returns None)
+--zuban-diff (None, f()) # E: "f" does not return a value (it only ever returns None)
+--zuban-diff (f(), None) # E: "f" does not return a value (it only ever returns None)
+(None, f())
+(f(), None)
 [builtins fixtures/tuple.pyi]
 
 
