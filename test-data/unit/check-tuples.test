@@ -1547,7 +1547,8 @@ class CallableTuple(Tuple[str, T]):
 from typing import Sequence
 s: Sequence[str]
 s = tuple()
-reveal_type(s) # N: Revealed type is "builtins.tuple[builtins.str, ...]"
+--zuban-diff reveal_type(s) # N: Revealed type is "builtins.tuple[builtins.str, ...]"
+reveal_type(s) # N: Revealed type is "tuple[()]"
 
 [builtins fixtures/tuple.pyi]
 

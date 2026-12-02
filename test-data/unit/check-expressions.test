@@ -2255,7 +2255,8 @@ class Custom(Base):
     def __eq__(self, other: object) -> bool: ...
 
 Base(int()) == int()  # E: Non-overlapping equality check (left operand type: "Base", right operand type: "int")
-Base(int()) == tuple()
+--zuban-diff Base(int()) == tuple()
+Base(int()) == tuple()  # E: Non-overlapping equality check (left operand type: "Base", right operand type: "tuple[()]")
 Custom(int()) == int()
 [builtins fixtures/bool.pyi]
 
