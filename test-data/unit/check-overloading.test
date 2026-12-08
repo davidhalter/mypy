@@ -3678,7 +3678,11 @@ def t_is_same_bound(arg1: T1, arg2: S) -> Tuple[T1, S]:
     y4: int
     reveal_type(Dummy[C]().foo(x4, y4))  # N: Revealed type is "builtins.int | __main__.C"
 --zuban-diff     Dummy[A]().foo(x4, y4)               # E: Argument 1 to "foo" of "Dummy" has incompatible type "list[int] | list[tuple[C, int]]"; expected "list[tuple[A, int]]"
-    Dummy[A]().foo(x4, y4)               # E: Argument 1 to "foo" of "Dummy" has incompatible type "List[int] | List[tuple[C, int]]"; expected "List[tuple[A, Never]]"
+    Dummy[A]().foo(x4, y4)               # E: No overload variant of "foo" of "Dummy" matches argument types "list[int] | list[tuple[C, int]]", "int" \
+                                         # N: Possible overload variants: \
+                                         # N:     def [S] foo(self, x: list[tuple[A, S]], y: S) -> A \
+                                         # N:     def [S] foo(self, x: list[S], y: S) -> S
+
 
     return arg1, arg2
 
@@ -4811,8 +4815,13 @@ x: Union[int, str]
 y: Union[int, str]
 f(x, y)
 [out]
-main:12: error: Argument 1 to "f" has incompatible type "int | str"; expected "int"
-main:12: error: Argument 2 to "f" has incompatible type "int | str"; expected "int"
+--zuban-diff main:12: error: Argument 1 to "f" has incompatible type "int | str"; expected "int"
+--zuban-diff main:12: error: Argument 2 to "f" has incompatible type "int | str"; expected "int"
+__main__:12: error: No overload variant of "f" matches argument types "int | str", "int | str"
+__main__:12: note: Possible overload variants:
+__main__:12: note:     def f(x: int, y: int) -> int
+__main__:12: note:     def f(x: object, y: str) -> str
+
 
 [case testUnionMathTrickyOverload2]
 from typing import overload, Union, Any

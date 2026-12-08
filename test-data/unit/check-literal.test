@@ -1403,8 +1403,13 @@ def f(x):
 
 x: Literal['a', 'b']
 y: Literal['a', 'b']
-f(x, y)  # E: Argument 1 to "f" has incompatible type "Literal['a', 'b']"; expected "Literal['a']" \
-         # E: Argument 2 to "f" has incompatible type "Literal['a', 'b']"; expected "Literal['a']" \
+--zuban-diff f(x, y)  # E: Argument 1 to "f" has incompatible type "Literal['a', 'b']"; expected "Literal['a']" \
+--zuban-diff          # E: Argument 2 to "f" has incompatible type "Literal['a', 'b']"; expected "Literal['a']" \
+f(x, y)  # E: No overload variant of "f" matches argument types "Literal['a', 'b']", "Literal['a', 'b']" \
+         # N: Possible overload variants: \
+         # N:     def f(x: Literal['a'], y: Literal['a']) -> int \
+         # N:     def f(x: str, y: Literal['b']) -> str
+
 [builtins fixtures/tuple.pyi]
 [out]
 
